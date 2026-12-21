@@ -360,7 +360,7 @@ body.lock{overflow:hidden}
 var API="";
 var DEMO=!API;
 var TIMEOUT_MS=45000, MAX_FILE=8*1024*1024, MAX_PHOTOS=20;
-var VIEW_MAX=640, CROP_MAX=1600, ED_K=600/640;   /* 画面用の写しの大きさ、送る写真の1辺の上限、位置あわせの絵の中で丸がしめる割合 */
+var VIEW_MAX=640, CROP_MAX=1600, MAX_SIDE=2400, ED_K=600/640;   /* 画面用の写しの大きさ、送る写真の1辺の上限、位置あわせの絵の中で丸がしめる割合 */
 
 function $(id){return document.getElementById(id);}
 var code="", order=null, qty=10, busy=false, bsize="58", curView="vLoad", seen={}, picks=[], pseq=0, edAt=-1;
@@ -491,10 +491,11 @@ function drawGuide(ctx,cx,cy,D,thin){   /* 裏に巻きこむ所を白っぽく�
   ctx.restore();
 }
 function thumb(k){if(!k.cv||!k.view)return; var x=k.cv.getContext("2d"), W=k.cv.width; x.clearRect(0,0,W,W); drawPhoto(x,W/2,W/2,W,k); drawGuide(x,W/2,W/2,W,true);}
-function cropPhoto(k){   /* 合わせた丸の範囲を、もとの写真から切り出す（1辺は CROP_MAX まで）。ひらけない形式は、そのまま送る */
+function photoParts(k){   /* 送る写真を2つ作る：合わせた丸の範囲（crop。1辺は CROP_MAX まで）と、写真全体（orig。長い辺は MAX_SIDE まで。あとで微調整できるように）。ひらけない形式は、そのまま1つだけ送る */
   return new Promise(function(res){
-    if(!k.view){res(k.file);return;}
+    if(!k.view){res({crop:k.file,orig:null});return;}
     var url=URL.createObjectURL(k.file), img=new Image();
+    function raw(){URL.revokeObjectURL(url); res({crop:k.file,orig:null});}
     img.onload=function(){
       try{
         var w=img.naturalWidth, h=img.naturalHeight, m=Math.min(w,h), sd=m/k.zoom;
@@ -502,11 +503,17 @@ function cropPhoto(k){   /* 合わせた丸の範囲を、もとの写真から�
         var out=Math.max(1,Math.min(CROP_MAX,Math.round(sd))), c=document.createElement("canvas"), x;
         c.width=c.height=out; x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,out,out);
         try{x.imageSmoothingQuality="high";}catch(e){}
-        x.drawImage(img,sx,sy,sd,sd,0,0,out,out); URL.revokeObjectURL(url);
-        c.toBlob(function(b){c.width=c.height=0; res(b||k.file);},"image/jpeg",0.92);
-      }catch(e){URL.revokeObjectURL(url); res(k.file);}
+        x.drawImage(img,sx,sy,sd,sd,0,0,out,out);
+        c.toBlob(function(b1){
+          c.width=c.height=0; if(!b1){raw();return;}
+          try{
+            var c2=fitCanvas(img,w,h,MAX_SIDE); URL.revokeObjectURL(url);
+            c2.toBlob(function(b2){c2.width=c2.height=0; res({crop:b1,orig:b2||null});},"image/jpeg",0.9);
+          }catch(e){URL.revokeObjectURL(url); res({crop:b1,orig:null});}
+        },"image/jpeg",0.92);
+      }catch(e){raw();}
     };
-    img.onerror=function(){URL.revokeObjectURL(url); res(k.file);};
+    img.onerror=raw;
     img.src=url;
   });
 }
@@ -616,9 +623,13 @@ $("sendPhotos").addEventListener("click",function(){
     }
     var k=list[i++];
     function done(ok){ if(ok){picks=picks.filter(function(x){return x!==k;});} }
-    cropPhoto(k).then(function(b){
-      if(b.size>MAX_FILE){big++; return null;}
-      return readAs(b).then(function(data){return call("POST",{a:"photo",no:order.no,c:order.c,name:k.file.name||"photo.jpg",pet:k.pet,image:data});});
+    photoParts(k).then(function(pp){
+      if(pp.crop.size>MAX_FILE){big++; return null;}
+      var jobs=[readAs(pp.crop)]; if(pp.orig&&pp.orig.size<=MAX_FILE)jobs.push(readAs(pp.orig));
+      return Promise.all(jobs).then(function(r){
+        var data={a:"photo",no:order.no,c:order.c,name:k.file.name||"photo.jpg",pet:k.pet,image:r[0]}; if(r[1])data.orig=r[1];   /* image＝合わせた丸の範囲、orig＝写真全体 */
+        return call("POST",data);
+      });
     }).then(function(j){
       if(j===null){}
       else if(j&&j.ok){okN++; count(j.count); done(true);}
