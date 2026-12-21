@@ -183,13 +183,12 @@ body.lock{overflow:hidden}
 
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .22s ease}
 .dock.is-off{transform:translateY(110%)}
+.dock{display:flex;justify-content:center}
 .center{padding:80px 0;text-align:center}
 .center p{margin-top:12px;color:var(--mute)}
 .center .btn{margin-top:22px}
 
 @media (min-width:760px){
-  body.has-dock{padding-bottom:0}
-  .dock{display:none}
   .sec{padding:72px 0}
   .hero{padding:56px 0 64px}
   .hero .wrap{grid-template-columns:1fr 240px;align-items:center;gap:40px}
@@ -346,7 +345,7 @@ body.lock{overflow:hidden}
     <p class="edhead"><b id="edTitle"></b><span id="edName"></span></p>
     <canvas id="edCv" width="640" height="640" aria-label="写真の位置あわせ"></canvas>
     <p class="note">この丸の範囲で作ります。点線の内がわが、バッジの表に見える所です。指で動かせます。大きくしすぎると画質が落ちるので、顔が切れない範囲で合わせてください。</p>
-    <div class="zoom"><button type="button" class="sq" id="zOut" aria-label="写真を小さくする">−</button><input type="range" id="zoom" min="100" max="400" step="1" value="100" aria-label="写真の大きさ"><button type="button" class="sq" id="zIn" aria-label="写真を大きくする">＋</button></div>
+    <div class="zoom"><button type="button" class="sq" id="zOut" aria-label="写真を小さくする">−</button><input type="range" id="zoom" min="50" max="400" step="1" value="100" aria-label="写真の大きさ"><button type="button" class="sq" id="zIn" aria-label="写真を大きくする">＋</button></div>
     <p class="zv" id="zv">大きさ 100%</p>
     <div class="ednav"><button type="button" class="btn sm" id="edPrev">‹ まえの写真</button><button type="button" class="btn sm" id="edNext">つぎの写真 ›</button></div>
     <div class="ednav"><button type="button" class="btn sm" id="edReset">まんなかにもどす</button><button type="button" class="btn sm btn-go" id="edDone">できた</button></div>
@@ -471,9 +470,15 @@ function loadPick(file,cb){   /* 画面用の小さい写しを作る。ひら�
   img.onerror=function(){URL.revokeObjectURL(url); cb(k);};
   img.src=url;
 }
-function lim(k){var m=Math.min(k.w,k.h); return {x:(k.w/m*k.zoom-1)/2,y:(k.h/m*k.zoom-1)/2};}
-function clampPick(k){k.zoom=clamp(k.zoom,1,4); var l=lim(k); k.ox=clamp(k.ox,-l.x,l.x); k.oy=clamp(k.oy,-l.y,l.y);}   /* 写真が丸から外れて白い所が出ないようにする */
-function setZoom(k,z){z=clamp(z,1,4); var r=z/k.zoom; k.ox*=r; k.oy*=r; k.zoom=z; clampPick(k);}
+/* 動かせる範囲は、作成サイトと同じ：100%でも自由に動かせる（写真が丸から出きってしまう手前で止める）。写真がとどかない所は、白くなる */
+var ZMIN=0.5, ZMAX=4;
+function lim(k){var m=Math.min(k.w,k.h); return {x:(k.w/m*k.zoom+1)/2-0.12,y:(k.h/m*k.zoom+1)/2-0.12};}
+function clampPick(k){k.zoom=clamp(k.zoom,ZMIN,ZMAX); var l=lim(k); k.ox=clamp(k.ox,-l.x,l.x); k.oy=clamp(k.oy,-l.y,l.y);}
+function setZoom(k,z){z=clamp(z,ZMIN,ZMAX); var r=z/k.zoom; k.ox*=r; k.oy*=r; k.zoom=z; clampPick(k);}
+function faceCovered(k){   /* バッジの表に見える所（点線の内がわ）が、写真でうまっているか */
+  var m=Math.min(k.w,k.h), hw=k.w/m*k.zoom/2, hh=k.h/m*k.zoom/2, rf=(bsize==="44"?44/54:58/70)/2;
+  return Math.abs(k.ox)+rf<=hw+1e-6&&Math.abs(k.oy)+rf<=hh+1e-6;
+}
 function drawPhoto(ctx,cx,cy,D,k){
   ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,D/2,0,Math.PI*2); ctx.clip();
   ctx.fillStyle="#fff"; ctx.fillRect(cx-D/2,cy-D/2,D,D);
@@ -498,12 +503,11 @@ function photoParts(k){   /* 送る写真を2つ作る：合わせた丸の範�
     function raw(){URL.revokeObjectURL(url); res({crop:k.file,orig:null});}
     img.onload=function(){
       try{
-        var w=img.naturalWidth, h=img.naturalHeight, m=Math.min(w,h), sd=m/k.zoom;
-        var sx=clamp(w/2-k.ox*sd-sd/2,0,Math.max(0,w-sd)), sy=clamp(h/2-k.oy*sd-sd/2,0,Math.max(0,h-sd));
-        var out=Math.max(1,Math.min(CROP_MAX,Math.round(sd))), c=document.createElement("canvas"), x;
+        var w=img.naturalWidth, h=img.naturalHeight, m=Math.min(w,h);
+        var out=Math.max(1,Math.min(CROP_MAX,Math.round(m/k.zoom))), sc=out/m*k.zoom, dw=w*sc, dh=h*sc, c=document.createElement("canvas"), x;
         c.width=c.height=out; x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,out,out);
         try{x.imageSmoothingQuality="high";}catch(e){}
-        x.drawImage(img,sx,sy,sd,sd,0,0,out,out);
+        x.drawImage(img,out/2+k.ox*out-dw/2,out/2+k.oy*out-dh/2,dw,dh);   /* 画面の丸と同じ置き方 */
         c.toBlob(function(b1){
           c.width=c.height=0; if(!b1){raw();return;}
           try{
@@ -568,7 +572,7 @@ function drawEd(){
   var W=edCv.width, D=W*ED_K;
   ectx.clearRect(0,0,W,W); drawPhoto(ectx,W/2,W/2,D,k); drawGuide(ectx,W/2,W/2,D,false);
   ectx.strokeStyle="#8d9a9a"; ectx.lineWidth=2; ectx.beginPath(); ectx.arc(W/2,W/2,D/2,0,Math.PI*2); ectx.stroke();
-  $("zoom").value=Math.round(k.zoom*100); $("zv").textContent="大きさ "+Math.round(k.zoom*100)+"%";
+  $("zoom").value=Math.round(k.zoom*100); $("zv").textContent="大きさ "+Math.round(k.zoom*100)+"%"+(faceCovered(k)?"":"　白い所は、白いまま仕上がります");
   $("edTitle").textContent=(edAt+1)+" / "+picks.length; $("edName").textContent=k.pet.trim()||"（お名前はまだ）";
   $("edPrev").disabled=edStep(-1)<0; $("edNext").disabled=edStep(1)<0;
 }
@@ -593,10 +597,23 @@ function moved(){
   }
   clampPick(k); drawEd();
 }
-edCv.addEventListener("pointerdown",function(e){try{edCv.setPointerCapture(e.pointerId);}catch(x){} ptr[e.pointerId]={x:e.clientX,y:e.clientY}; grab(); e.preventDefault();});
-edCv.addEventListener("pointermove",function(e){if(!ptr[e.pointerId])return; ptr[e.pointerId]={x:e.clientX,y:e.clientY}; moved();});
-function drop(e){if(!ptr[e.pointerId])return; delete ptr[e.pointerId]; grab();}
-edCv.addEventListener("pointerup",drop); edCv.addEventListener("pointercancel",drop);
+/* 指・マウスの受け取り。ポインターの知らせを主に使い、それが来ない環境（古いブラウザや、マウス・タッチの知らせだけを送る道具）でも動かせるように予備も持つ */
+var lastPtr=0;
+function pDown(id,x,y){ptr[id]={x:x,y:y}; grab();}
+function pMove(id,x,y){if(!ptr[id])return; ptr[id]={x:x,y:y}; moved();}
+function pUp(id){if(!ptr[id])return; delete ptr[id]; grab();}
+function viaPtr(){return Date.now()-lastPtr<700;}   /* 直前にポインターで受け取っていたら、同じ操作を二重に取らない */
+if(window.PointerEvent){
+  edCv.addEventListener("pointerdown",function(e){lastPtr=Date.now(); try{edCv.setPointerCapture(e.pointerId);}catch(x){} if(e.isPrimary)ptr={}; pDown("p"+e.pointerId,e.clientX,e.clientY); e.preventDefault();});
+  edCv.addEventListener("pointermove",function(e){if(!ptr["p"+e.pointerId])return; lastPtr=Date.now(); pMove("p"+e.pointerId,e.clientX,e.clientY);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(n){edCv.addEventListener(n,function(e){lastPtr=Date.now(); pUp("p"+e.pointerId);});});
+}
+edCv.addEventListener("mousedown",function(e){if(viaPtr())return; ptr={}; pDown("m",e.clientX,e.clientY); e.preventDefault();});
+document.addEventListener("mousemove",function(e){if(ptr.m)pMove("m",e.clientX,e.clientY);});
+document.addEventListener("mouseup",function(){pUp("m");});
+edCv.addEventListener("touchstart",function(e){if(viaPtr())return; [].forEach.call(e.changedTouches,function(t){pDown("t"+t.identifier,t.clientX,t.clientY);}); e.preventDefault();},{passive:false});
+edCv.addEventListener("touchmove",function(e){var hit=false; [].forEach.call(e.changedTouches,function(t){if(ptr["t"+t.identifier]){hit=true; pMove("t"+t.identifier,t.clientX,t.clientY);}}); if(hit)e.preventDefault();},{passive:false});
+["touchend","touchcancel"].forEach(function(n){edCv.addEventListener(n,function(e){[].forEach.call(e.changedTouches,function(t){pUp("t"+t.identifier);});});});
 $("zoom").addEventListener("input",function(){var k=cur(); if(!k)return; setZoom(k,Number(this.value)/100); drawEd();});
 $("zIn").addEventListener("click",function(){var k=cur(); if(!k)return; setZoom(k,k.zoom+0.05); drawEd();});
 $("zOut").addEventListener("click",function(){var k=cur(); if(!k)return; setZoom(k,k.zoom-0.05); drawEd();});
@@ -654,6 +671,8 @@ $("dockSend").addEventListener("click",function(){$("sendPhotos").click();});
   },{rootMargin:"-96px 0px -84px 0px",threshold:[0,0.05,0.2,0.6,1]});
   ["apply","send","pickWrap","sendPhotos"].forEach(function(i){io.observe($(i));}); io.observe(document.querySelector("[data-main-cta]"));
 })();
+
+window.__pet={picks:function(){return picks.map(function(k){return {pet:k.pet,zoom:k.zoom,ox:k.ox,oy:k.oy,w:k.w,h:k.h,view:!!k.view};});}};
 
 /* ---- はじめ ---- */
 function load(){
