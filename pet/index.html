@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+<title>ペットのお店さまへ｜リトルスカイバッジ</title>
+<meta name="description" content="お客様のペットの写真を缶バッジにして、お店にお届けします。最初の10個は無料でお試しいただけます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* リトルスカイバッジ　ペットのお店さま専用ページ（お店ごとにちがうURLで開く）
+   白が基調。ピンク→むらさきは、押してほしいボタンと細い線だけに使う。 */
+:root{
+  --ink:#1d1922; --mute:#66606d; --paper:#ffffff; --soft:#f6f4f8; --line:#e4e0e8;
+  --pink:#f0188a; --pink-deep:#b00f66; --violet:#7a1bb8;
+  --grad:linear-gradient(135deg,#ff2a93 0%,#d6169c 45%,#7a1bb8 100%);
+  --font:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:500;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+body.has-dock{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3,p,li,summary,dd,dt,label{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
+p,li,dd{text-wrap:pretty}
+.ph{display:inline-block}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+.sec{padding:48px 0}
+.sec-soft{background:var(--soft)}
+h1,h2{font-weight:900;letter-spacing:.02em}
+h1{font-size:clamp(28px,7.6vw,44px);line-height:1.35}
+h2{font-size:clamp(21px,5.6vw,28px);line-height:1.45}
+.lead{font-size:17px;line-height:1.9;margin-top:14px}
+.note{color:var(--mute);font-size:13px;line-height:1.7}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.brand{font-weight:900;font-size:16px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.brand i{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -3px 5px rgba(29,25,34,.25)}
+.top .to{font-size:13px;color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:12px 22px;border-radius:12px;
+  font:700 17px/1.3 var(--font);text-decoration:none;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn-go{background:var(--grad);border:0;color:#fff;box-shadow:0 6px 16px rgba(122,27,184,.22);letter-spacing:.06em}
+.btn[disabled]{opacity:.6;cursor:default}
+
+/* いちばん上 */
+.hero{padding:30px 0 40px}
+.hero .wrap{display:grid;gap:22px}
+.hero figure{justify-self:center;text-align:center}
+.badge{width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:rotate(-5deg);
+  background:linear-gradient(145deg,#efedf2,#dcd9e2);box-shadow:inset 0 0 0 3px rgba(255,255,255,.8),0 14px 30px rgba(29,25,34,.18)}
+.badge img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{margin-top:12px;font-size:12px;color:var(--mute)}
+.free{position:relative;margin-top:20px;padding:18px 18px 16px;border:1.5px solid var(--ink);border-radius:14px}
+.free::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:-1.5px;height:5px;border-radius:14px 14px 0 0;background:var(--grad)}
+.free b{display:block;font-weight:900;font-size:21px;line-height:1.45}
+.free p{font-size:14.5px;line-height:1.75;color:var(--mute);margin-top:4px}
+.hero .btn{margin-top:18px}
+
+/* 仕組み（順番があるので番号をつける） */
+.steps{margin-top:22px;counter-reset:s}
+.steps li{position:relative;padding:0 0 24px 60px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;line-height:1;border:2px solid var(--ink);background:var(--paper)}
+.steps li::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}.steps li:last-child::after{display:none}
+.steps h3{font-weight:700;font-size:18px;line-height:1.5;padding-top:6px}
+.steps p{font-size:15px;line-height:1.75;color:var(--mute);margin-top:4px}
+
+.facts{margin-top:20px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700;font-size:15px}
+.facts dd{font-size:15px;line-height:1.7}
+.facts dd b{font-weight:900;font-size:19px}
+
+.faq{margin-top:18px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 22px;gap:12px;align-items:center;padding:16px 0;font-weight:700;font-size:16px;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);justify-self:center;margin-top:-6px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.faq p{padding:0 0 16px;font-size:15px;line-height:1.85;color:var(--mute)}
+
+/* フォーム */
+.form{margin-top:22px;display:grid;gap:20px}
+.field label,.field legend{display:block;font-weight:700;font-size:15.5px;line-height:1.5;padding:0}
+.field .req{margin-left:8px;font-size:11.5px;font-weight:700;color:var(--pink-deep);border:1px solid #f3b7d6;border-radius:5px;padding:1px 6px;vertical-align:1px}
+.field .hint{font-size:13px;color:var(--mute);line-height:1.6;margin-top:4px}
+.field input[type=text],.field input[type=tel],.field textarea{width:100%;margin-top:8px;font:500 17px/1.5 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid #cfc9d6;border-radius:10px;padding:13px 14px;appearance:none;-webkit-appearance:none}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(122,27,184,.14)}
+.field.is-bad input,.field.is-bad textarea{border-color:#d02a55}
+.field .err{display:none;color:#b3123d;font-size:13.5px;font-weight:700;margin-top:6px}
+.field.is-bad .err{display:block}
+fieldset.field{border:0;margin:0;padding:0;min-width:0}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pills label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:1.5px solid #cfc9d6;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;background:var(--paper)}
+.pills input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pills label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
+.pills label:has(input:focus-visible){outline:3px solid var(--violet);outline-offset:3px}
+.field label.agree{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:14.5px;font-weight:500;line-height:1.7;cursor:pointer}
+.agree input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.msg{padding:14px 16px;border-radius:10px;background:#fdecef;color:#8a0f2e;font-weight:700;font-size:15px;line-height:1.7}
+.msg.is-ok{background:var(--soft);color:var(--ink)}
+
+/* 申し込みのあと */
+.done{padding:26px 20px;border:1.5px solid var(--ink);border-radius:14px;text-align:center}
+.done .no{font-weight:900;font-size:32px;line-height:1.2;letter-spacing:.04em;margin-top:6px;word-break:break-all}
+.track{margin-top:24px}
+.track li{position:relative;padding:0 0 22px 50px;color:var(--mute)}
+.track li::before{content:"";position:absolute;left:6px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:2px solid #cfc9d6}
+.track li::after{content:"";position:absolute;left:16px;top:29px;bottom:2px;width:2px;background:var(--line)}
+.track li:last-child{padding-bottom:0}.track li:last-child::after{display:none}
+.track li.is-done{color:var(--ink)}
+.track li.is-done::before{background:var(--ink);border-color:var(--ink)}
+.track li.is-now h3::after{content:"現在";margin-left:10px;font:700 12px/1 var(--font);color:#fff;background:var(--pink);border-radius:999px;padding:4px 9px;vertical-align:2px}
+.track h3{font-weight:700;font-size:17px;line-height:1.5}
+.track p{font-size:14.5px;line-height:1.7;margin-top:2px}
+.upl{margin-top:20px;display:grid;gap:14px}
+.count{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.count b{font-weight:900;font-size:24px}
+.sec-soft .count,.sec-soft .msg.is-ok{background:var(--paper)}
+progress{width:100%;height:10px;accent-color:var(--violet)}
+.picked{display:grid;gap:12px}
+.picked li{display:grid;grid-template-columns:68px 1fr 44px;gap:12px;align-items:start;padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.picked .th{width:68px;height:68px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#efedf2,#dcd9e2)}
+.picked .th img{width:100%;height:100%;object-fit:cover}
+.picked .field label{font-size:14px}
+.picked .field input[type=text]{margin-top:6px;padding:11px 12px}
+.rm{width:44px;height:44px;border-radius:50%;border:1.5px solid #cfc9d6;background:var(--paper);color:var(--mute);font:700 20px/1 var(--font);cursor:pointer}
+.demo{padding:10px 20px;background:#fff4d6;color:#5a4300;border-bottom:1px solid #f0dca0;font-weight:700;font-size:14px;line-height:1.6;text-align:center}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+
+.foot{background:var(--ink);color:#e6e2ea;padding:34px 0 30px;font-size:14px}
+.foot a{text-underline-offset:4px}
+.foot details{margin-top:16px}
+.foot summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.foot dl{margin-top:6px;display:grid;gap:10px;color:#cfc9d6;font-size:13.5px;line-height:1.75}
+.foot dt{font-weight:700;color:#fff}
+.foot .note{color:#a9a2b0;margin-top:18px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .22s ease}
+.dock.is-off{transform:translateY(110%)}
+.center{padding:80px 0;text-align:center}
+.center p{margin-top:12px;color:var(--mute)}
+.center .btn{margin-top:22px}
+
+@media (min-width:760px){
+  body.has-dock{padding-bottom:0}
+  .dock{display:none}
+  .sec{padding:72px 0}
+  .hero{padding:56px 0 64px}
+  .hero .wrap{grid-template-columns:1fr 240px;align-items:center;gap:40px}
+  .hero figure{order:2}
+  .badge{width:240px}
+  .btn{width:auto;min-width:300px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .steps li{padding:58px 0 0}
+  .steps li::after{left:50px;right:-20px;top:20px;bottom:auto;width:auto;height:2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dock{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><i aria-hidden="true"></i>リトルスカイバッジ</span><span class="to">ペットのお店さま専用</span></div></header>
+
+<main>
+<!-- 確認用：受け箱をつなぐ前だけ出る帯 -->
+<p class="demo" id="demo" hidden>確認用の表示です。お申し込みと写真の送信は、まだできません。入れた内容は、どこにも送られません。</p>
+<!-- 読みこみ中 -->
+<section class="center" id="vLoad"><div class="wrap"><h2>読みこんでいます…</h2></div></section>
+
+<!-- URLがちがう・準備中 -->
+<section class="center" id="vNone" hidden><div class="wrap">
+  <h2 id="noneTitle" tabindex="-1">このページは、ご案内したお店さま専用です</h2>
+  <p id="noneText">お手数ですが、お送りしたURLをもう一度お確かめください。うまく開けないときは、インスタのメッセージでお知らせください。</p>
+  <a class="btn" id="noneInsta" href="https://www.instagram.com/littleskybadge/" target="_blank" rel="noopener noreferrer">インスタで連絡する（@littleskybadge）</a>
+</div></section>
+
+<!-- 申し込み前 -->
+<div id="vNew" hidden>
+  <section class="hero"><div class="wrap">
+    <figure><div class="badge"><img src="img/sample.jpg" alt="トイプードルの写真が入った缶バッジの見本" width="512" height="512"></div><figcaption>画像は見本です</figcaption></figure>
+    <div>
+      <h1 id="newTitle" tabindex="-1"><span class="ph">うちの子バッジで、</span><span class="ph">次の来店の</span><span class="ph">きっかけを。</span></h1>
+      <p class="lead">お客様のペットの写真を缶バッジにして、お店にお届けします。「できていますよ」の一言が、再来店のきっかけになります。</p>
+      <div class="free"><b><span class="ph">最初の<span id="qtyA">10</span>個は、</span><span class="ph">無料でお試しいただけます</span></b><p>送料もかかりません。お試しのあとに続けるかどうかは、自由です。</p></div>
+      <a class="btn btn-go" href="#apply" data-main-cta>無料お試しを申し込む</a>
+    </div>
+  </div></section>
+
+  <section class="sec sec-soft"><div class="wrap">
+    <h2>ご利用の流れ</h2>
+    <ol class="steps">
+      <li><h3>写真を送る</h3><p>トリミング後などに撮った写真を、このページから送ります。1枚ずつ、ペットのお名前を入れるだけです。</p></li>
+      <li><h3>バッジがお店に届く</h3><p><span id="qtyB">10</span>個をまとめて、お店に郵送します。写真がそろってから7日ほどです。</p></li>
+      <li><h3>次の来店で渡す</h3><p>お客様に「バッジができていますよ」とお伝えください。受け取りに来ていただくきっかけになります。</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>料金とお届け</h2>
+    <dl class="facts">
+      <div><dt>お試し</dt><dd><b>最初の<span id="qtyC">10</span>個は無料</b><br>送料もこちらで負担します。</dd></div>
+      <div><dt>お試しのあと</dt><dd><b>1個 200円</b><br>ご注文は10個から。送料は別途かかります。<br>お急ぎのときは、5個から承ります（このときの送料は、こちらで負担します）。インスタのメッセージでご相談ください。</dd></div>
+      <div><dt>大きさ</dt><dd>直径58mm（大）か、44mm（小）。安全ピンつきです。</dd></div>
+      <div><dt>お届け</dt><dd>写真がそろってから7日ほどで、お店に郵送します。</dd></div>
+      <div><dt>お名前</dt><dd>どの子のバッジか分かるように、袋にお名前を書いてお届けします。バッジには、お名前は入りません。</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="sec sec-soft"><div class="wrap">
+    <h2>よくあるご質問</h2>
+    <div class="faq">
+      <details><summary>1匹ごとに、違う写真で作れますか</summary><p>はい。10個とも別の写真で作れます。同じ写真で何個か作ることもできます。</p></details>
+      <details><summary>どんな写真がよいですか</summary><p>顔がまん中に大きく写っている、明るい写真がきれいに仕上がります。丸く切り取るので、顔のまわりに少し余白があると安心です。</p></details>
+      <details><summary>お試しのあと、続けなくても大丈夫ですか</summary><p>はい。お試しだけでも大丈夫です。こちらから何度も連絡することはありません。</p></details>
+      <details><summary>お客様の写真は、どう取り扱いますか</summary><p>バッジを作るためだけに使い、お届け後に削除します。写真は、飼い主さんにご了承いただいたものをお送りください。</p></details>
+    </div>
+  </div></section>
+
+  <section class="sec" id="apply"><div class="wrap">
+    <h2>無料お試しのお申し込み</h2>
+    <p class="note" style="margin-top:8px">1分ほどで完了します。お申し込みのあと、このページから写真を送れるようになります。</p>
+    <form class="form" id="form" novalidate>
+      <div class="field" id="fShop"><label for="shop">お店の名前<span class="req">必須</span></label><input id="shop" name="shop" type="text" maxlength="60" autocomplete="organization" required><p class="err">お店の名前を入力してください。</p></div>
+      <div class="field" id="fPerson"><label for="person">ご担当者のお名前<span class="req">必須</span></label><input id="person" name="person" type="text" maxlength="40" autocomplete="name" required><p class="err">ご担当者のお名前を入力してください。</p></div>
+      <div class="field" id="fAddr"><label for="addr">お届け先のご住所<span class="req">必須</span></label><p class="hint">郵便番号から、建物の名前までご記入ください。</p><textarea id="addr" name="addr" maxlength="120" autocomplete="street-address" required></textarea><p class="err">ご住所を、郵便番号からご記入ください。</p></div>
+      <div class="field" id="fTel"><label for="tel">お電話番号<span class="req">必須</span></label><p class="hint">お届けのことで確認が必要なときだけ、ご連絡します。</p><input id="tel" name="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="例：098-000-0000" required><p class="err">お電話番号を、数字でご記入ください。</p></div>
+      <fieldset class="field"><legend>バッジの大きさ</legend>
+        <p class="hint">おすすめの「大」を選んであります。迷ったら、そのままで大丈夫です。</p>
+        <div class="pills"><label><input type="radio" name="size" value="58" checked>大 58mm（おすすめ）</label><label><input type="radio" name="size" value="44">小 44mm</label></div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label for="website">ここには何も入力しないでください</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="field" id="fAgree"><label class="agree"><input id="agree" type="checkbox" required><span>ページの下にある「個人情報の取り扱い」を確認しました。</span></label><p class="err">確認のチェックを入れてください。</p></div>
+      <p class="msg" id="formMsg" role="alert" hidden></p>
+      <button class="btn btn-go" id="send" type="submit">この内容で申し込む</button>
+    </form>
+  </div></section>
+</div>
+
+<!-- 申し込みのあと -->
+<div id="vApplied" hidden>
+  <section class="sec"><div class="wrap">
+    <h1 id="apTitle" tabindex="-1" style="font-size:clamp(24px,6.4vw,34px)"><span class="ph">お申し込み</span><span class="ph">ありがとうございます</span></h1>
+    <div class="done" style="margin-top:20px"><p>受付番号</p><p class="no" id="apNo"></p><p class="note" style="margin-top:8px">このページのURLは、そのままお使いください。いつでも写真を送れます。</p></div>
+    <ol class="track" id="track">
+      <li data-k="photo"><h3>写真をお待ちしています</h3><p>下のボタンから、<span id="qtyD">10</span>個ぶんの写真をお送りください。</p></li>
+      <li data-k="make"><h3>制作中です</h3><p>写真がそろいしだい、バッジをお作りします。</p></li>
+      <li data-k="ship"><h3>発送しました</h3><p id="shipText">できあがったら、お店に郵送します。</p></li>
+    </ol>
+  </div></section>
+
+  <section class="sec sec-soft" id="uplSec"><div class="wrap">
+    <h2>写真を送る</h2>
+    <div class="upl">
+      <p class="count">これまでに届いた写真：<b id="cnt">0</b>枚<br><span class="note"><span id="qtyE">10</span>枚でそろいます。</span></p>
+      <ul class="picked" id="picked" hidden></ul>
+      <p class="note" id="pickNote" hidden>お名前は、どの子のバッジか見分けるために使います。バッジには入りません。袋にお名前を書いてお届けします。</p>
+      <div class="pick"><span class="btn btn-go" id="pickBtn">スマホの写真を選ぶ</span><input id="files" type="file" accept="image/*" multiple aria-label="送る写真を選ぶ"></div>
+      <button class="btn btn-go" id="sendPhotos" type="button" hidden></button>
+      <progress id="prog" max="1" value="0" hidden></progress>
+      <p class="msg is-ok" id="uplMsg" role="status" hidden></p>
+      <p class="note">写真を選ぶと、1枚ずつお名前を入れる欄が出ます。何回かに分けて送れます。写真は、飼い主さんにご了承いただいたものをお送りください。バッジを作るためだけに使い、お届け後に削除します。</p>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="brand"><i aria-hidden="true"></i>リトルスカイバッジ</span>
+  <p style="margin-top:12px">沖縄の家族で運営している缶バッジ店です。ご質問は、インスタのメッセージでお気軽にどうぞ。</p>
+  <p style="margin-top:8px"><a href="https://www.instagram.com/littleskybadge/" target="_blank" rel="noopener noreferrer">インスタ @littleskybadge</a></p>
+  <details id="privacy"><summary>個人情報の取り扱い</summary>
+    <dl>
+      <div><dt>お預かりする情報</dt><dd>お店の名前、ご担当者のお名前、ご住所、お電話番号、お送りいただいた写真とお名前。</dd></div>
+      <div><dt>利用目的</dt><dd>バッジの制作とお届け、そのためのご連絡だけに使います。</dd></div>
+      <div><dt>写真</dt><dd>バッジを作るためだけに使い、お届け後に削除します。</dd></div>
+      <div><dt>第三者への提供</dt><dd>法令にもとづく場合をのぞき、第三者に提供しません。</dd></div>
+      <div><dt>削除のご依頼</dt><dd>インスタのメッセージでお知らせください。すみやかに削除します。</dd></div>
+    </dl>
+  </details>
+  <p class="note">© リトルスカイバッジ</p>
+</div></footer>
+
+<div class="dock is-off" id="dock" hidden><a class="btn btn-go" href="#apply">無料お試しを申し込む</a></div>
+
+<script>
+(function(){
+"use strict";
+/* ---- 設定：受け箱（Googleの仕組み）のアドレス。入れるまでは「確認用」の表示になる（中身は見られるが、何も送らない） ---- */
+var API="";
+var DEMO=!API;
+var TIMEOUT_MS=45000, MAX_SIDE=2400, MAX_FILE=8*1024*1024, MAX_PHOTOS=20;
+
+function $(id){return document.getElementById(id);}
+var code="", order=null, qty=10, busy=false;
+try{code=String(new URLSearchParams(location.search).get("s")||"").trim();}catch(e){code="";}
+
+function show(id){
+  ["vLoad","vNone","vNew","vApplied"].forEach(function(v){$(v).hidden=(v!==id);});
+  var isNew=(id==="vNew"); $("dock").hidden=!isNew; document.body.classList.toggle("has-dock",isNew);
+  try{window.scrollTo(0,0);}catch(e){}
+  var t={vNone:"noneTitle",vNew:"newTitle",vApplied:"apTitle"}[id]; if(t){try{$(t).focus({preventScroll:true});}catch(e){}}
+}
+function none(kind){
+  if(kind==="soon"){$("noneTitle").textContent="ただいま準備中です"; $("noneText").textContent="もうすぐお申し込みいただけるようになります。お急ぎのときは、インスタのメッセージでお知らせください。";}
+  else if(kind==="net"){$("noneTitle").textContent="読みこめませんでした"; $("noneText").textContent="通信環境をご確認のうえ、ページを開き直してください。解決しないときは、インスタのメッセージでお知らせください。";}
+  show("vNone");
+}
+function call(method,data){   /* 受け箱とのやりとり。text/plain で送ると、前置きの確認なしで受け取ってもらえる */
+  var ctl=window.AbortController?new AbortController():null, tm=setTimeout(function(){if(ctl)try{ctl.abort();}catch(e){}},TIMEOUT_MS);
+  var url=API, opt={method:method,signal:ctl?ctl.signal:undefined,redirect:"follow"};
+  if(method==="GET"){var q=[]; Object.keys(data).forEach(function(k){q.push(encodeURIComponent(k)+"="+encodeURIComponent(data[k]));}); url+=(url.indexOf("?")<0?"?":"&")+q.join("&");}
+  else{opt.headers={"Content-Type":"text/plain;charset=utf-8"}; opt.body=JSON.stringify(data);}
+  return fetch(url,opt).then(function(r){return r.json();}).then(function(j){clearTimeout(tm); return j;},function(e){clearTimeout(tm); throw e;});
+}
+function setQty(n){qty=n||10; ["qtyA","qtyB","qtyC","qtyD","qtyE"].forEach(function(i){$(i).textContent=String(qty);});}
+
+/* ---- 申し込みのあとの画面 ---- */
+function applied(o){
+  order=o; $("apNo").textContent=o.no;
+  var st=o.st||"写真まち", step=(st==="発送ずみ")?2:((st==="制作中")?1:0);
+  [].forEach.call($("track").children,function(li,i){li.className=(i<step)?"is-done":((i===step)?"is-done is-now":"");});
+  if(step===2)$("shipText").textContent=(o.shipped?o.shipped+"に、":"")+"お店あてに発送しました。届くまで、もう少しお待ちください。";
+  $("uplSec").hidden=(step>0);
+  count(o.photos||0);
+  show("vApplied");
+}
+function count(n){order.photos=n; $("cnt").textContent=String(n);}
+
+/* ---- 申し込みフォーム ---- */
+function digits(v){return String(v||"").replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}).replace(/[\s\-()（）ー－‐−]/g,"");}
+function val(id){return $(id).value.replace(/\s+/g," ").trim();}
+function check(){
+  var bad=[];
+  function mark(f,ok){$(f).classList.toggle("is-bad",!ok); if(!ok)bad.push(f);}
+  mark("fShop",val("shop").length>0);
+  mark("fPerson",val("person").length>0);
+  mark("fAddr",Array.from($("addr").value.trim()).length>=6);
+  mark("fTel",/^\+?\d{9,15}$/.test(digits($("tel").value)));
+  mark("fAgree",$("agree").checked);
+  return bad;
+}
+function formMsg(t){var m=$("formMsg"); m.textContent=t||""; m.hidden=!t;}
+["shop","person","addr","tel","agree"].forEach(function(id){$(id).addEventListener("input",function(){var f=$(id).closest(".field"); if(f&&f.classList.contains("is-bad"))check();});});
+$("form").addEventListener("submit",function(e){
+  e.preventDefault(); if(busy)return;
+  var bad=check();
+  if(bad.length){formMsg("赤く表示された項目をご確認ください。"); var el=$(bad[0]).querySelector("input,textarea"); if(el){try{el.focus();}catch(_){}} return;}
+  formMsg("");
+  if(DEMO){   /* 確認用：送らずに、申し込み後の画面だけ見せる */
+    $("apTitle").textContent="お申し込み後の画面です（確認用）";
+    applied({no:"確認用のため、番号はありません",c:"",st:"写真まち",photos:0}); return;
+  }
+  busy=true; var b=$("send"); b.disabled=true; b.textContent="送信中…";
+  var size=(document.querySelector('input[name=size]:checked')||{}).value||"58";
+  call("POST",{a:"shopApply",s:code,shop:val("shop"),person:val("person"),addr:$("addr").value.trim(),tel:digits($("tel").value),size:size,agree:true,website:$("website").value})
+  .then(function(j){
+    busy=false; b.disabled=false; b.textContent="この内容で申し込む";
+    if(j&&j.ok&&j.no){applied({no:j.no,c:j.c,st:"写真まち",photos:0}); return;}
+    var why=j&&j.why;
+    if(why==="used"){formMsg(""); load(); return;}
+    if(why==="none"){none(); return;}
+    formMsg(why==="busy"?"ただいま混み合っています。少し時間をおいて、もう一度お試しください。":(why==="input"?"入力内容をご確認のうえ、もう一度お試しください。":"送信できませんでした。少し時間をおいて、もう一度お試しください。"));
+  },function(){
+    busy=false; b.disabled=false; b.textContent="この内容で申し込む";
+    formMsg("送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。入力した内容は、そのまま残っています。");
+  });
+});
+
+/* ---- 写真を送る：長い辺を小さくしてから送る（速く送れて、印刷には十分な大きさ） ---- */
+function readAs(blob){return new Promise(function(res,rej){var fr=new FileReader(); fr.onload=function(){res(fr.result);}; fr.onerror=rej; fr.readAsDataURL(blob);});}
+function shrink(file){
+  return new Promise(function(res){
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth, h=img.naturalHeight, k=Math.min(1,MAX_SIDE/Math.max(w,h)), c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+        c.toBlob(function(b){res(b||file);},"image/jpeg",0.9);
+      }catch(e){URL.revokeObjectURL(url); res(file);}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url); res(file);};   /* ひらけない形式は、そのまま送る */
+    img.src=url;
+  });
+}
+function uplMsg(t,bad){var m=$("uplMsg"); m.textContent=t||""; m.hidden=!t; m.classList.toggle("is-ok",!bad);}
+/* えらんだ写真：1枚ずつ、ペットのお名前を入れてから送る（お名前は見分けるためだけ。バッジには入れない） */
+var picks=[], pseq=0;
+function drawPicks(){
+  var ul=$("picked"); ul.innerHTML="";
+  picks.forEach(function(k,i){
+    var li=document.createElement("li"), th=document.createElement("div"), img=document.createElement("img"), f=document.createElement("div"), lb=document.createElement("label"), rq=document.createElement("span"), inp=document.createElement("input"), er=document.createElement("p"), rm=document.createElement("button");
+    th.className="th"; img.alt=""; img.src=k.url; img.onerror=function(){img.remove();}; th.appendChild(img);
+    f.className="field"+(k.bad?" is-bad":""); lb.htmlFor="pn"+k.id; lb.textContent=(i+1)+"枚目のお名前"; rq.className="req"; rq.textContent="必須"; lb.appendChild(rq);
+    inp.id="pn"+k.id; inp.type="text"; inp.maxLength=20; inp.autocomplete="off"; inp.placeholder="例：モコ"; inp.value=k.pet; inp.disabled=busy;
+    inp.addEventListener("input",function(){k.pet=inp.value; if(k.bad&&inp.value.trim()){k.bad=false; f.classList.remove("is-bad");}});
+    er.className="err"; er.textContent="お名前を入力してください。";
+    f.appendChild(lb); f.appendChild(inp); f.appendChild(er);
+    rm.type="button"; rm.className="rm"; rm.textContent="×"; rm.setAttribute("aria-label",(i+1)+"枚目の写真を外す"); rm.disabled=busy;
+    rm.addEventListener("click",function(){if(busy)return; try{URL.revokeObjectURL(k.url);}catch(e){} picks=picks.filter(function(x){return x!==k;}); drawPicks();});
+    li.appendChild(th); li.appendChild(f); li.appendChild(rm); ul.appendChild(li);
+  });
+  var n=picks.length; ul.hidden=!n; $("pickNote").hidden=!n;
+  var sb=$("sendPhotos"); sb.hidden=!n; sb.disabled=busy; sb.textContent=busy?"送信中…":("この"+n+"枚を送る");
+  var pb=$("pickBtn"); pb.textContent=n?"写真を足す":"スマホの写真を選ぶ"; pb.classList.toggle("btn-go",!n); $("files").disabled=busy;
+}
+$("files").addEventListener("change",function(){
+  var list=[].slice.call(this.files||[]); this.value="";
+  if(!list.length||busy||!order)return;
+  var room=MAX_PHOTOS-(order.photos||0)-picks.length;
+  if(room<=0){uplMsg(picks.length?"一度に送れるのは、ここまでです。先に、いまの写真を送ってください。":"写真は、もう十分に届いています。入れかえたいときは、インスタのメッセージでお知らせください。",true); return;}
+  var skipped=Math.max(0,list.length-room); list=list.slice(0,room);
+  list.forEach(function(f){picks.push({id:++pseq,file:f,url:URL.createObjectURL(f),pet:"",bad:false});});
+  uplMsg(skipped?("枚数が多いため、"+skipped+"枚は入れていません。"):"",!!skipped); drawPicks();
+  var first=picks.filter(function(k){return !k.pet.trim();})[0]; if(first){var el=$("pn"+first.id); if(el){try{el.focus();}catch(e){}}}
+});
+$("sendPhotos").addEventListener("click",function(){
+  if(busy||!order||!picks.length)return;
+  var miss=0; picks.forEach(function(k){k.pet=k.pet.replace(/\s+/g," ").trim(); k.bad=!k.pet; if(k.bad)miss++;});
+  if(miss){drawPicks(); uplMsg("お名前が入っていない写真が "+miss+"枚 あります。お名前を入れてから送ってください。",true); var b0=picks.filter(function(k){return k.bad;})[0], e0=$("pn"+b0.id); if(e0){try{e0.focus();}catch(e){}} return;}
+  if(DEMO){drawPicks(); uplMsg("確認用の表示のため、まだ送れません。写真とお名前は、どこにも送られていません。",true); return;}
+  busy=true; var list=picks.slice(), okN=0, ng=0, big=0, i=0, p=$("prog"); p.max=list.length; p.value=0; p.hidden=false;
+  drawPicks(); uplMsg("送信中…（0 / "+list.length+"枚）");
+  function next(){
+    if(i>=list.length){
+      busy=false; p.hidden=true;
+      var t=okN+"枚 送信しました。"; if(big)t+=" 大きすぎる写真 "+big+"枚は送信できませんでした。"; if(ng)t+=" "+ng+"枚は送信できませんでした。下に残っている写真を、もう一度お送りください。";
+      if(okN&&(order.photos||0)>=qty&&!ng&&!big)t+=" "+qty+"枚そろいました。確認して、制作を始めます。";
+      drawPicks(); uplMsg(t,!okN); return;
+    }
+    var k=list[i++];
+    function done(ok){ if(ok){try{URL.revokeObjectURL(k.url);}catch(e){} picks=picks.filter(function(x){return x!==k;});} }
+    shrink(k.file).then(function(b){
+      if(b.size>MAX_FILE){big++; return null;}
+      return readAs(b).then(function(data){return call("POST",{a:"photo",no:order.no,c:order.c,name:k.file.name||"photo.jpg",pet:k.pet,image:data});});
+    }).then(function(j){
+      if(j===null){}
+      else if(j&&j.ok){okN++; count(j.count); done(true);}
+      else if(j&&j.why==="closed"){ng++; i=list.length;}
+      else ng++;
+    },function(){ng++;}).then(function(){p.value=i; uplMsg("送信中…（"+Math.min(i,list.length)+" / "+list.length+"枚）"); next();});
+  }
+  next();
+});
+
+/* ---- スマホの下のボタン：申し込みの欄が見えている間は、しまう ---- */
+(function(){
+  var dock=$("dock"); if(!("IntersectionObserver" in window)){dock.classList.remove("is-off"); return;}
+  var seen={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id||"cta"]=e.isIntersecting;}); dock.classList.toggle("is-off",!!(seen.apply||seen.cta));},{threshold:0.05});
+  io.observe($("apply")); io.observe(document.querySelector("[data-main-cta]"));
+})();
+
+/* ---- はじめ ---- */
+function load(){
+  if(DEMO){$("demo").hidden=false; show("vNew"); return;}   /* 受け箱をつなぐ前：どのURLでも、確認用として中身を見せる */
+  if(!/^[a-z0-9]{8,16}$/.test(code)){none(); return;}
+  call("GET",{a:"shop",s:code}).then(function(j){
+    if(!j||!j.ok){none(); return;}
+    setQty(j.qty);
+    if(j.state==="applied")applied(j); else show("vNew");
+  },function(){none("net");});
+}
+load();
+})();
+</script>
+</body>
+</html>
