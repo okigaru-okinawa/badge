@@ -135,10 +135,17 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .sec-soft .count,.sec-soft .msg.is-ok{background:var(--paper)}
 progress{width:100%;height:10px;accent-color:var(--violet)}
 .picked{display:grid;gap:12px}
-.picked li{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.picked li{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;padding:12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);scroll-margin-top:12px}
 .picked canvas,.picked .th{width:84px;height:84px;border-radius:50%;display:block;background:linear-gradient(145deg,#efedf2,#dcd9e2)}
 .picked .field label{font-size:14px}
 .picked .num{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.picked canvas{cursor:pointer}
+.picked .field .hint{margin-top:2px;font-size:12.5px;line-height:1.55}
+.pgs{padding:12px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.5}
+.pgs b{font-weight:900;font-size:22px}
+.pgs i{display:block;height:8px;margin-top:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pgs i u{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.aptop{padding:26px 0 18px}
 .picked .row{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;margin-top:8px}
 .picked .row .hint{margin:0}
 .picked .field input[type=text]{margin-top:6px;padding:11px 12px}
@@ -321,31 +328,35 @@ body.lock{overflow:hidden}
   </section>
 </div>
 
-<!-- 申し込みのあと -->
+<!-- 申し込みのあと：まず写真を送る。受付番号と進みぐあいは、その下 -->
 <div id="vApplied" hidden>
-  <section class="sec"><div class="wrap">
+  <section class="aptop"><div class="wrap">
     <h1 id="apTitle" tabindex="-1" style="font-size:clamp(24px,6.4vw,34px)"><span class="ph">お申し込み</span><span class="ph">ありがとうございます</span></h1>
-    <div class="done" style="margin-top:20px"><p>受付番号</p><p class="no" id="apNo"></p><p class="note" id="bmNote" style="margin-top:8px">このページを、ブックマーク（お気に入り）に入れてください。同じURLから、いつでも写真を送ったり、進みぐあいを見たりできます。</p></div>
-    <ol class="track" id="track">
-      <li data-k="photo"><h3>写真をお待ちしています</h3><p>下のボタンから、<span id="qtyD">10</span>個ぶんの写真をお送りください。</p></li>
-      <li data-k="make"><h3>制作中です</h3><p>写真がそろいしだい、バッジをお作りします。</p></li>
-      <li data-k="ship"><h3>発送しました</h3><p id="shipText">できあがったら、お店に郵送します。</p></li>
-    </ol>
   </div></section>
 
   <section class="sec sec-soft" id="uplSec"><div class="wrap">
-    <h2>写真を送る</h2>
+    <h2><span class="ph">無料お試しの</span><span class="ph">写真を送る</span></h2>
     <p class="care" id="care" style="margin-top:14px">写真は、飼い主さんにご了承いただいたものだけをお送りください。</p>
     <div class="upl">
       <p class="count">これまでに届いた写真：<b id="cnt">0</b>枚<br><span class="note"><span id="qtyE">10</span>枚でそろいます。</span></p>
       <ul class="picked" id="picked" hidden></ul>
-      <p class="note" id="pickNote" hidden>丸の範囲で作ります。顔が切れていないか、ご確認ください。「位置を合わせる」で、位置と大きさを直せます。お名前は、どの子のバッジか見分けるために使います（バッジには入りません）。</p>
+      <p class="note" id="pickNote" hidden>丸の範囲で作ります。顔が切れていないか、ご確認ください。丸い見本か「位置を合わせる」を押すと、位置と大きさを直せます。</p>
+      <p class="pgs" id="pgs" hidden></p>
       <div class="pick" id="pickWrap"><span class="btn btn-go" id="pickBtn">スマホの写真を選ぶ</span><input id="files" type="file" accept="image/*" multiple aria-label="送る写真を選ぶ"></div>
       <button class="btn btn-go" id="sendPhotos" type="button" hidden></button>
       <progress id="prog" max="1" value="0" hidden></progress>
       <p class="msg is-ok" id="uplMsg" role="status" hidden></p>
       <p class="note">写真を選ぶと、1枚ずつ、お名前の欄と丸い見本が出ます。何回かに分けて送れます。写真は、バッジを作るためだけに使い、お届け後に削除します。</p>
     </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="done" id="doneBox"><p>受付番号</p><p class="no" id="apNo"></p><p class="note" id="bmNote" style="margin-top:8px">このページを、ブックマーク（お気に入り）に入れてください。同じURLから、いつでも写真を送ったり、進みぐあいを見たりできます。</p></div>
+    <ol class="track" id="track">
+      <li data-k="photo"><h3>写真をお待ちしています</h3><p>上の「写真を送る」から、<span id="qtyD">10</span>個ぶんの写真をお送りください。</p></li>
+      <li data-k="make"><h3>制作中です</h3><p>写真がそろいしだい、バッジをお作りします。</p></li>
+      <li data-k="ship"><h3>発送しました</h3><p id="shipText">できあがったら、お店に郵送します。</p></li>
+    </ol>
   </div></section>
 </div>
 </main>
@@ -488,7 +499,7 @@ $("form").addEventListener("submit",function(e){
   formMsg("");
   var size=(document.querySelector('input[name=size]:checked')||{}).value||"58";
   if(DEMO){   /* 確認用：送らずに、申し込み後の画面だけ見せる */
-    $("apTitle").textContent="お申し込み後の画面です（確認用）";
+    $("apTitle").innerHTML='<span class="ph">お申し込み後の画面です</span><span class="ph">（確認用）</span>';
     applied({no:"確認用のため、番号はありません",c:"",st:"写真まち",photos:0,size:size+"mm"}); return;
   }
   busy=true; var b=$("send"); b.disabled=true; b.textContent="送信中…"; dockSync();
@@ -611,7 +622,11 @@ function drawPicks(){
   var ul=$("picked"); ul.innerHTML="";
   picks.forEach(function(k,i){
     var li=document.createElement("li"), th, f=document.createElement("div"), lb=document.createElement("label"), nm=document.createElement("span"), inp=document.createElement("input"), er=document.createElement("p"), row=document.createElement("div"), rm=document.createElement("button"), ed;
-    if(k.view){th=document.createElement("canvas"); th.width=th.height=168; th.setAttribute("aria-hidden","true"); k.cv=th; thumb(k);}
+    if(k.view){   /* 丸い見本：押しても、位置あわせが開く */
+      th=document.createElement("canvas"); th.width=th.height=168; th.setAttribute("role","button"); th.tabIndex=0; th.setAttribute("aria-label",(i+1)+"枚目の位置を合わせる"); k.cv=th; thumb(k);
+      th.addEventListener("click",function(){openEd(picks.indexOf(k));});
+      th.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault(); openEd(picks.indexOf(k));}});
+    }
     else{th=document.createElement("div"); th.className="th"; k.cv=null;}
     f.className="field"+(k.bad?" is-bad":""); lb.htmlFor="pn"+k.id; nm.className="num"; nm.textContent=(i+1)+"枚目"; lb.appendChild(nm); lb.appendChild(document.createTextNode("ペットのお名前（必須）"));
     inp.id="pn"+k.id; inp.type="text"; inp.maxLength=20; inp.autocomplete="off"; inp.placeholder="例：モコ"; inp.value=k.pet; inp.disabled=busy;
@@ -622,12 +637,20 @@ function drawPicks(){
     else{ed=document.createElement("p"); ed.className="hint"; ed.textContent="この写真は、ここでは表示できません。そのまま送ります。";}
     rm.type="button"; rm.className="rm"; rm.textContent="×"; rm.setAttribute("aria-label",(i+1)+"枚目の写真を外す"); rm.disabled=busy;
     rm.addEventListener("click",function(){if(busy)return; picks=picks.filter(function(x){return x!==k;}); drawPicks();});
-    row.appendChild(ed); row.appendChild(rm); f.appendChild(lb); f.appendChild(inp); f.appendChild(er); f.appendChild(row);
+    row.appendChild(ed); row.appendChild(rm); f.appendChild(lb);
+    if(i===0){var why=document.createElement("p"); why.className="hint"; why.id="petWhy"; why.textContent="郵送のときに分かりやすくするためだけに使います。バッジの中に、お名前は入りません。"; f.appendChild(why);}
+    f.appendChild(inp); f.appendChild(er); f.appendChild(row);
     li.appendChild(th); li.appendChild(f); ul.appendChild(li);
   });
   var n=picks.length; ul.hidden=!n; $("pickNote").hidden=!n;
   var sb=$("sendPhotos"); sb.hidden=!n; sb.disabled=busy; sb.textContent=busy?"送信中…":("この"+n+"枚を送る");
-  var pb=$("pickBtn"); pb.textContent=n?"写真を足す":"スマホの写真を選ぶ"; pb.classList.toggle("btn-go",!n); $("files").disabled=busy;
+  var have=(order?(order.photos||0):0)+n, pg=$("pgs");   /* とどいた枚数＋いまえらんでいる枚数 */
+  pg.hidden=!n; pg.innerHTML=""; 
+  if(n){
+    pg.appendChild(document.createTextNode(qty+"枚中 ")); var pb1=document.createElement("b"); pb1.textContent=String(Math.min(have,qty)); pg.appendChild(pb1); pg.appendChild(document.createTextNode("枚 完成"));
+    var bar=document.createElement("i"), fill=document.createElement("u"); fill.style.width=Math.round(Math.min(1,have/qty)*100)+"%"; bar.appendChild(fill); pg.appendChild(bar);
+  }
+  var pb=$("pickBtn"); pb.textContent=n?(have<qty?"つぎの写真を選ぶ":"写真をさらに選ぶ"):"スマホの写真を選ぶ"; pb.classList.toggle("btn-go",!n); $("files").disabled=busy;
   dockSync();
 }
 $("files").addEventListener("change",function(){
@@ -635,12 +658,13 @@ $("files").addEventListener("change",function(){
   if(!list.length||busy||!order)return;
   var room=roomLeft();
   if(room<=0){uplMsg(picks.length?"一度に送れるのは、ここまでです。先に、いまの写真を送ってください。":"写真は、もう十分に届いています。入れかえたいときは、インスタのメッセージでお知らせください。",true); return;}
-  var skipped=Math.max(0,list.length-room), i=0; list=list.slice(0,room);
+  var skipped=Math.max(0,list.length-room), i=0, startN=picks.length; list=list.slice(0,room);
   busy=true; drawPicks(); uplMsg("写真を読みこんでいます…");
   (function next(){
     if(i>=list.length){
       busy=false; uplMsg(skipped?("枚数が多いため、"+skipped+"枚は入れていません。"):"",!!skipped); drawPicks();
-      var first=picks.filter(function(k){return !k.pet.trim();})[0]; if(first){var el=$("pn"+first.id); if(el){try{el.focus();}catch(e){}}}
+      var firstNew=picks[startN], li0=firstNew&&$("pn"+firstNew.id)&&$("pn"+firstNew.id).closest("li");   /* えらんだ写真の所まで、画面を下へ動かす */
+      if(li0){try{li0.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){try{li0.scrollIntoView(true);}catch(_){}}}
       return;
     }
     loadPick(list[i++],function(k){picks.push(k); next();});
