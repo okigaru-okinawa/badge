@@ -44,7 +44,7 @@ h2{font-size:clamp(21px,5.6vw,28px);line-height:1.45}
 .lead{font-size:17px;line-height:1.9;margin-top:14px}
 .note{color:var(--mute);font-size:13px;line-height:1.7}
 
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
 .brand{font-weight:900;font-size:16px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
 .brand i{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 -3px 5px rgba(29,25,34,.25)}
@@ -143,11 +143,21 @@ progress{width:100%;height:10px;accent-color:var(--violet)}
 .picked .field .hint{margin-top:2px;font-size:12.5px;line-height:1.55}
 .pgs{padding:12px 16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-weight:700;font-size:15px;line-height:1.5}
 .pgs b{font-weight:900;font-size:22px}
-.pgs i{display:block;height:8px;margin-top:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.pgs i u{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.pgs small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.pgs i{display:flex;height:8px;margin-top:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pgs i u{display:block;height:100%;background:var(--grad)}                 /* 届いた分 */
+.pgs i s{display:block;height:100%;background:repeating-linear-gradient(135deg,#f6a5cf 0 6px,#fbd3e7 6px 12px)}   /* 選択中（まだ送っていない分） */
+/* 入力画面の中で読める「個人情報の取り扱い」 */
+.pol{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 14px}
+.pol summary{cursor:pointer;font-weight:700;font-size:14.5px;min-height:48px;display:flex;align-items:center;gap:8px}
+.pol dl{display:grid;gap:10px;padding:2px 0 14px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+.pol dt{font-weight:700}
+.pol dd{margin:0;color:var(--mute)}
 .aptop{padding:26px 0 18px}
-.picked .row{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;margin-top:8px}
-.picked .row .hint{margin:0}
+.picked .row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:8px}
+.picked .row .btn{flex:1 1 128px;width:auto;min-width:0}
+.picked .row .hint{flex:1 1 100%;margin:0}
+.rmv{flex:0 0 auto;min-height:44px;padding:0 2px;border:0;background:none;color:var(--mute);font:500 14px/1.2 var(--font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .picked .field input[type=text]{margin-top:6px;padding:11px 12px}
 .rm{width:44px;height:44px;border-radius:50%;border:1.5px solid #cfc9d6;background:var(--paper);color:var(--mute);font:700 20px/1 var(--font);cursor:pointer}
 .demo{position:sticky;top:55px;z-index:19;padding:7px 14px;background:#ffd23f;color:#33250a;border-bottom:2px solid #d9a400;font-weight:900;font-size:13px;line-height:1.5;text-align:center}
@@ -167,10 +177,12 @@ html.is-demo{scroll-padding-top:112px}
 body.lock{overflow:hidden}
 .ed{position:fixed;inset:0;z-index:50;background:rgba(29,25,34,.72);display:flex;padding:10px;overflow:auto}
 .edbox{width:min(100%,440px);min-width:0;margin:auto;background:var(--paper);border-radius:16px;padding:12px 16px 14px}
-.edhead{display:flex;align-items:baseline;gap:10px;font-size:15px}
+.edhead{display:flex;align-items:center;gap:10px;font-size:15px}
+.edx{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1.5px solid #cfc9d6;background:var(--paper);color:var(--ink);font:700 20px/1 var(--font);cursor:pointer}
+.rst{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #cfc9d6;background:var(--paper);color:var(--ink);font:700 13.5px/1.2 var(--font);cursor:pointer}
 .edhead b{font-weight:900;font-size:18px}
 .edhead span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cvwrap{position:relative;width:100%;max-width:max(210px,min(340px,calc(100vh - 408px)));max-width:max(210px,min(340px,calc(100dvh - 408px)));margin:6px auto 0}
+.cvwrap{position:relative;width:100%;max-width:max(210px,min(340px,calc(100vh - 438px)));max-width:max(210px,min(340px,calc(100dvh - 438px)));margin:6px auto 0}
 #edCv{display:block;width:100%;aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%}
 /* 指の案内：2本の指で広げる動きを、最初の1回だけ見せる */
 .pinch{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:rgba(29,25,34,.42)}
@@ -181,13 +193,13 @@ body.lock{overflow:hidden}
 @keyframes pin1{0%,15%{transform:translate(-14px,14px) rotate(45deg)}70%,100%{transform:translate(-50px,50px) rotate(45deg)}}
 @keyframes pin2{0%,15%{transform:translate(14px,-14px) rotate(225deg)}70%,100%{transform:translate(50px,-50px) rotate(225deg)}}
 .pinch span{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:max-content;max-width:84%;padding:5px 12px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;line-height:1.45;text-align:center}
-.edtext{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.edtext{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:8px}
 .edtext label{font-weight:700;font-size:14px;line-height:1.3}
 .edtext input{display:block;width:100%;min-width:0;font:500 17px/1.4 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid #cfc9d6;border-radius:10px;padding:10px 12px;appearance:none;-webkit-appearance:none}
 .edtext input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(122,27,184,.14)}
 /* 申し込みの入力画面（「無料お試しを申し込む」で、すぐ開く） */
 .apscreen{position:fixed;left:0;right:0;top:55px;bottom:0;z-index:18;background:var(--paper);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-.camp{position:sticky;top:0;z-index:2;padding:9px 14px;background:var(--grad);color:#fff;font-weight:900;font-size:17px;line-height:1.4;letter-spacing:.08em;text-align:center}
+.camp{padding:9px 14px;background:var(--grad);color:#fff;font-weight:900;font-size:17px;line-height:1.4;letter-spacing:.08em;text-align:center}
 .camp small{display:block;font-weight:700;font-size:12.5px;letter-spacing:.02em}
 .aphead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
 .apclose{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #cfc9d6;background:var(--paper);color:var(--ink);font:700 22px/1 var(--font);cursor:pointer}
@@ -212,7 +224,7 @@ body.lock{overflow:hidden}
 .foot dt{font-weight:700;color:#fff}
 .foot .note{color:#a9a2b0;margin-top:18px}
 
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .22s ease}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transition:transform .22s ease}
 .dock.is-off{transform:translateY(110%)}
 .dock{display:flex;justify-content:center}
 .center{padding:80px 0;text-align:center}
@@ -281,7 +293,7 @@ body.lock{overflow:hidden}
       <div><dt>お支払い</dt><dd>納品後に、銀行振込またはPayPayでお支払いください。月額契約は、毎月末締め・翌月払いです。</dd></div>
       <div><dt>大きさ</dt><dd>直径58mm（大）か、44mm（小）。安全ピンつきです。</dd></div>
       <div><dt>お届け</dt><dd>写真がそろってから、7日以内を目安に発送します。お店あてに郵送します。</dd></div>
-      <div><dt>お名前</dt><dd>どの子のバッジか分かるように、袋にお名前を書いてお届けします。バッジには、お名前は入りません。</dd></div>
+      <div><dt>お名前</dt><dd>どの子のバッジか分かるように、袋にお名前を書いてお届けします（郵送用です）。バッジに文字を入れたいときは、写真を送るときに「文字を入れる」で入れられます。</dd></div>
     </dl>
   </div></section>
 
@@ -320,7 +332,8 @@ body.lock{overflow:hidden}
         <p class="hint">丸は、2つの大きさのちがいを表しています。10個とも同じ大きさになります。</p>
       </fieldset>
       <div class="hp" aria-hidden="true"><label for="website">ここには何も入力しないでください</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="field" id="fAgree"><label class="agree"><input id="agree" type="checkbox" required><span>ページの下にある「個人情報の取り扱い」を確認しました。</span></label><p class="err">確認のチェックを入れてください。</p></div>
+      <details class="pol" id="apPolicy"><summary>個人情報の取り扱いを読む</summary><dl id="apPolicyBody"></dl></details>
+      <div class="field" id="fAgree"><label class="agree"><input id="agree" type="checkbox" required><span>上の「個人情報の取り扱い」を確認しました。</span></label><p class="err">確認のチェックを入れてください。</p></div>
       <p class="msg" id="formMsg" role="alert" hidden></p>
       <button class="btn btn-go" id="send" type="submit">この内容で申し込む</button>
     </form>
@@ -341,9 +354,10 @@ body.lock{overflow:hidden}
       <p class="count">これまでに届いた写真：<b id="cnt">0</b>枚<br><span class="note"><span id="qtyE">10</span>枚でそろいます。</span></p>
       <ul class="picked" id="picked" hidden></ul>
       <p class="note" id="pickNote" hidden>丸の範囲で作ります。顔が切れていないか、ご確認ください。丸い見本か「位置を合わせる」を押すと、位置と大きさを直せます。</p>
-      <p class="pgs" id="pgs" hidden></p>
-      <div class="pick" id="pickWrap"><span class="btn btn-go" id="pickBtn">スマホの写真を選ぶ</span><input id="files" type="file" accept="image/*" multiple aria-label="送る写真を選ぶ"></div>
+      <div class="pgs" id="pgs" hidden></div>
       <button class="btn btn-go" id="sendPhotos" type="button" hidden></button>
+      <div class="pick" id="pickWrap"><span class="btn btn-go" id="pickBtn">スマホの写真を選ぶ</span><input id="files" type="file" accept="image/*" multiple aria-label="送る写真を選ぶ"></div>
+      <p class="note" id="orderNote" hidden>1枚ずつ送っても、まとめて選んでから送っても大丈夫です。</p>
       <progress id="prog" max="1" value="0" hidden></progress>
       <p class="msg is-ok" id="uplMsg" role="status" hidden></p>
       <p class="note">写真を選ぶと、1枚ずつ、お名前の欄と丸い見本が出ます。何回かに分けて送れます。写真は、バッジを作るためだけに使い、お届け後に削除します。</p>
@@ -353,7 +367,7 @@ body.lock{overflow:hidden}
   <section class="sec"><div class="wrap">
     <div class="done" id="doneBox"><p>受付番号</p><p class="no" id="apNo"></p><p class="note" id="bmNote" style="margin-top:8px">このページを、ブックマーク（お気に入り）に入れてください。同じURLから、いつでも写真を送ったり、進みぐあいを見たりできます。</p></div>
     <ol class="track" id="track">
-      <li data-k="photo"><h3>写真をお待ちしています</h3><p>上の「写真を送る」から、<span id="qtyD">10</span>個ぶんの写真をお送りください。</p></li>
+      <li data-k="photo"><h3>写真をお待ちしています</h3><p>上の「スマホの写真を選ぶ」ボタンから、<span id="qtyD">10</span>個ぶんの写真をお送りください。</p></li>
       <li data-k="make"><h3>制作中です</h3><p>写真がそろいしだい、バッジをお作りします。</p></li>
       <li data-k="ship"><h3>発送しました</h3><p id="shipText">できあがったら、お店に郵送します。</p></li>
     </ol>
@@ -387,11 +401,11 @@ body.lock{overflow:hidden}
 <!-- 位置あわせ -->
 <div class="ed" id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edTitle">
   <div class="edbox">
-    <p class="edhead"><b id="edTitle"></b><span id="edName"></span></p>
+    <p class="edhead"><b id="edTitle"></b><span id="edName"></span><button type="button" class="edx" id="edX" aria-label="位置あわせをとじる（合わせた内容は残ります）">×</button></p>
     <div class="cvwrap"><canvas id="edCv" width="640" height="640" aria-label="写真の位置あわせ"></canvas><div class="pinch" id="pinch" hidden aria-hidden="true"><i class="f1"></i><i class="f2"></i><span>2本の指で広げると、大きくなります</span></div></div>
     <p class="note">この丸の範囲で作ります。点線の内がわが、バッジの表に見える所です。指で動かせます。大きくしすぎると画質が落ちるので、顔が切れない範囲で合わせてください。</p>
     <div class="zoom"><button type="button" class="sq" id="zOut" aria-label="写真を小さくする">−</button><input type="range" id="zoom" min="50" max="400" step="1" value="100" aria-label="写真の大きさ"><button type="button" class="sq" id="zIn" aria-label="写真を大きくする">＋</button></div>
-    <p class="zrow"><span class="zv" id="zv">大きさ 100%</span><button type="button" class="tlink" id="edReset">まんなかにもどす</button></p>
+    <p class="zrow"><span class="zv" id="zv">大きさ 100%</span><button type="button" class="rst" id="edReset">まんなかにもどす</button></p>
     <p class="edwarn" id="edWarn" hidden>白い所は、白いまま仕上がります</p>
     <div class="edtext"><label for="edText">文字を入れる</label><input id="edText" type="text" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="なくても大丈夫です"></div>
     <div class="ednav" id="edNav"><button type="button" class="btn sm" id="edPrev" aria-label="まえの写真">‹ まえ</button><button type="button" class="btn sm btn-go" id="edDone">できた</button><button type="button" class="btn sm" id="edNext" aria-label="つぎの写真">つぎ ›</button></div>
@@ -409,13 +423,24 @@ var VIEW_MAX=640, CROP_MAX=1600, MAX_SIDE=2400, ED_K=600/640;
 var TEXT_MAX=14, TEXT_FONT='"Zen Maru Gothic","Zen Kaku Gothic New","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';   /* バッジに入れる文字：文字数の上限と書体（作成サイトの「まるい」と同じ） */   /* 画面用の写しの大きさ、送る写真の1辺の上限、位置あわせの絵の中で丸がしめる割合 */
 
 function $(id){return document.getElementById(id);}
-var code="", order=null, qty=10, busy=false, bsize="58", curView="vLoad", seen={}, picks=[], pseq=0, edAt=-1, apOpen=false, pinchShown=false, pinchTm=0;
+var code="", order=null, qty=10, busy=false, bsize="58", curView="vLoad", seen={}, picks=[], pseq=0, edAt=-1, apOpen=false, apY=0, pinchShown=false, pinchTm=0;
 try{code=String(new URLSearchParams(location.search).get("s")||"").trim();}catch(e){code="";}
 
+var userTs=0; ["touchstart","wheel","keydown","mousedown"].forEach(function(n){window.addEventListener(n,function(){userTs=Date.now();},{passive:true,capture:true});});
+function jumpTo(y){   /* なめらかに動かさずに、すぐその位置へ（なめらかにする設定を、この1回だけ切る） */
+  var de=document.documentElement, old=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto"; try{void getComputedStyle(de).scrollBehavior;}catch(e){}
+  try{window.scrollTo({top:y,left:0,behavior:"instant"});}catch(e){try{window.scrollTo(0,y);}catch(_){}}
+  setTimeout(function(){de.style.scrollBehavior=old;},0);
+}
+function toTop(){jumpTo(0);}
 function show(id){
+  try{var ae=document.activeElement; if(ae&&ae!==document.body&&ae.blur)ae.blur();}catch(e){}   /* キーボードをとじる */
   ["vLoad","vNone","vNew","vApplied"].forEach(function(v){$(v).hidden=(v!==id);});
+  var fromForm=(id==="vApplied"&&apOpen);   /* 申し込みの入力画面から切りかわるとき */
   curView=id; apSync(); dockSync();
-  try{window.scrollTo(0,0);}catch(e){}
+  var t0=Date.now(); toTop();
+  if(fromForm)setTimeout(function(){if(curView===id&&userTs<t0&&(window.scrollY||window.pageYOffset||0)>0)toTop();},320);   /* キーボードがとじたあとにずれていたら、もう一度だけ先頭へ（その間に指でさわっていたら、何もしない） */
   var t={vNone:"noneTitle",vNew:"newTitle",vApplied:"apTitle"}[id]; if(t){try{$(t).focus({preventScroll:true});}catch(e){}}
 }
 function none(kind){
@@ -450,7 +475,9 @@ function dockSync(){
 function apSync(){
   var want=(curView==="vNew"&&location.hash==="#apply"); if(want===apOpen)return;
   apOpen=want; var ap=$("apply"); ap.hidden=!want; document.body.classList.toggle("lock",want);
+  if(!want&&curView==="vNew")jumpTo(apY);   /* 入力画面を開いている間に、うしろのページが動いていても、とじたら開く前の位置にもどす */
   if(want){
+    apY=window.scrollY||window.pageYOffset||0;
     var d=$("demo"), top=(d.hidden?document.querySelector(".top"):d).getBoundingClientRect().bottom;   /* 上の見出し（と確認用の帯）の下から、画面いっぱいに出す */
     ap.style.top=Math.max(0,Math.round(top))+"px"; ap.scrollTop=0; try{$("apHead").focus({preventScroll:true});}catch(e){}
   }
@@ -555,8 +582,9 @@ function drawGuide(ctx,cx,cy,D,thin){   /* 裏に巻きこむ所を白っぽく�
   var rf=D/2*(bsize==="44"?44/54:58/70);
   ctx.save(); ctx.fillStyle="rgba(255,255,255,.5)"; ctx.beginPath();
   ctx.arc(cx,cy,D/2,0,Math.PI*2); ctx.arc(cx,cy,rf,0,Math.PI*2,true); ctx.fill("evenodd");
-  ctx.strokeStyle="#fff"; ctx.lineWidth=thin?2:4; ctx.setLineDash(thin?[5,4]:[12,9]); ctx.beginPath(); ctx.arc(cx,cy,rf,0,Math.PI*2); ctx.stroke();
-  ctx.setLineDash([]); ctx.strokeStyle="rgba(29,25,34,.45)"; ctx.lineWidth=thin?1:2; ctx.beginPath(); ctx.arc(cx,cy,rf+(thin?1.5:3),0,Math.PI*2); ctx.stroke();
+  /* 点線：白い下地の上に、こい色の線を切れ切れに引く（明るい写真でも暗い写真でも、点線に見える） */
+  ctx.setLineDash([]); ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=thin?3:6; ctx.beginPath(); ctx.arc(cx,cy,rf,0,Math.PI*2); ctx.stroke();
+  var seg=Math.PI*2*rf/(thin?24:44); ctx.setLineDash([seg*0.55,seg*0.45]); ctx.lineCap="butt"; ctx.strokeStyle="#1d1922"; ctx.lineWidth=thin?1.6:3; ctx.beginPath(); ctx.arc(cx,cy,rf,0,Math.PI*2); ctx.stroke();
   ctx.restore();
 }
 /* バッジに入れる文字：下のふちに沿って1行（白い字に、こいふちどり）。描き方は作成サイトと同じ */
@@ -635,20 +663,25 @@ function drawPicks(){
     row.className="row";
     if(k.view){ed=document.createElement("button"); ed.type="button"; ed.className="btn sm"; ed.textContent="位置を合わせる"; ed.disabled=busy; ed.addEventListener("click",function(){openEd(picks.indexOf(k));});}
     else{ed=document.createElement("p"); ed.className="hint"; ed.textContent="この写真は、ここでは表示できません。そのまま送ります。";}
-    rm.type="button"; rm.className="rm"; rm.textContent="×"; rm.setAttribute("aria-label",(i+1)+"枚目の写真を外す"); rm.disabled=busy;
+    rm.type="button"; rm.className="rmv"; rm.textContent="写真を外す"; rm.setAttribute("aria-label",(i+1)+"枚目の写真を外す"); rm.disabled=busy;
     rm.addEventListener("click",function(){if(busy)return; picks=picks.filter(function(x){return x!==k;}); drawPicks();});
     row.appendChild(ed); row.appendChild(rm); f.appendChild(lb);
-    if(i===0){var why=document.createElement("p"); why.className="hint"; why.id="petWhy"; why.textContent="郵送のときに分かりやすくするためだけに使います。バッジの中に、お名前は入りません。"; f.appendChild(why);}
+    if(i===0){var why=document.createElement("p"); why.className="hint"; why.id="petWhy"; why.textContent="この欄は、郵送のときに見分けるためのものです。バッジに入れたい文字は、「位置を合わせる」の「文字を入れる」で入れられます。"; f.appendChild(why);}
     f.appendChild(inp); f.appendChild(er); f.appendChild(row);
     li.appendChild(th); li.appendChild(f); ul.appendChild(li);
   });
   var n=picks.length; ul.hidden=!n; $("pickNote").hidden=!n;
   var sb=$("sendPhotos"); sb.hidden=!n; sb.disabled=busy; sb.textContent=busy?"送信中…":("この"+n+"枚を送る");
   var have=(order?(order.photos||0):0)+n, pg=$("pgs");   /* とどいた枚数＋いまえらんでいる枚数 */
-  pg.hidden=!n; pg.innerHTML=""; 
-  if(n){
-    pg.appendChild(document.createTextNode(qty+"枚中 ")); var pb1=document.createElement("b"); pb1.textContent=String(Math.min(have,qty)); pg.appendChild(pb1); pg.appendChild(document.createTextNode("枚 完成"));
-    var bar=document.createElement("i"), fill=document.createElement("u"); fill.style.width=Math.round(Math.min(1,have/qty)*100)+"%"; bar.appendChild(fill); pg.appendChild(bar);
+  pg.hidden=!n; pg.innerHTML=""; $("orderNote").hidden=!n;
+  if(n){   /* 届いた枚数と、いま選んでいる（まだ送っていない）枚数を、分けて書く */
+    var got=order?(order.photos||0):0, bb=function(v){var e=document.createElement("b"); e.textContent=String(v); return e;}, tx=function(t){return document.createTextNode(t);}, sm=document.createElement("small");
+    var p1=document.createElement("p"); p1.style.margin="0"; p1.appendChild(tx(qty+"枚中 "));
+    if(got){p1.appendChild(tx("届いた ")); p1.appendChild(bb(got)); p1.appendChild(tx("枚・選択中 ")); p1.appendChild(bb(n)); p1.appendChild(tx("枚")); sm.textContent="選択中の"+n+"枚は、まだ送っていません";}
+    else{p1.appendChild(bb(n)); p1.appendChild(tx("枚 選択中")); sm.textContent="まだ送っていません";}
+    var bar=document.createElement("i"), u1=document.createElement("u"), s1=document.createElement("s"), w1=Math.min(100,got/qty*100), w2=Math.min(100-w1,n/qty*100);
+    u1.style.width=w1+"%"; s1.style.width=w2+"%"; bar.appendChild(u1); bar.appendChild(s1);
+    pg.appendChild(p1); pg.appendChild(sm); pg.appendChild(bar);
   }
   var pb=$("pickBtn"); pb.textContent=n?(have<qty?"つぎの写真を選ぶ":"写真をさらに選ぶ"):"スマホの写真を選ぶ"; pb.classList.toggle("btn-go",!n); $("files").disabled=busy;
   dockSync();
@@ -739,6 +772,7 @@ $("edNext").addEventListener("click",function(){var j=edStep(1); if(j>=0){edAt=j
 $("edText").addEventListener("input",function(){var k=cur(); if(!k)return; k.text=cleanText(this.value); drawEd(); fontReady(k.text).then(function(){if(cur()===k)drawEd();});});
 $("edText").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault(); this.blur();}});
 $("edDone").addEventListener("click",closeEd);
+$("edX").addEventListener("click",closeEd);
 $("ed").addEventListener("click",function(e){if(e.target===this)closeEd();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ed").hidden)closeEd();});
 
@@ -782,14 +816,16 @@ $("dockSend").addEventListener("click",function(){$("sendPhotos").click();});
   if(!("IntersectionObserver" in window)){dockSync(); return;}
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
-      seen[e.target.id]=(e.isIntersecting&&e.intersectionRatio>=0.6);
+      seen[e.target.id]=(e.isIntersecting&&e.intersectionRect.height>=10);
     });
     dockSync();
-  },{rootMargin:"-96px 0px -84px 0px",threshold:[0,0.05,0.2,0.6,1]});
+  },{rootMargin:"-96px 0px -84px 0px",threshold:[0,0.05,0.1,0.15,0.2,0.3,0.4,0.6,0.8,1]});
   ["cta1","cta2","send","pickWrap","sendPhotos"].forEach(function(i){io.observe($(i));});
 })();
 
 window.__pet={picks:function(){return picks.map(function(k){return {pet:k.pet,zoom:k.zoom,ox:k.ox,oy:k.oy,w:k.w,h:k.h,view:!!k.view,text:k.text};});}};
+
+(function(){var d=$("apPolicyBody"), src=document.querySelector("#privacy dl"); if(d&&src)d.innerHTML=src.innerHTML;})();   /* 入力画面の中の「個人情報の取り扱い」は、ページの下のものと同じ文 */
 
 /* ---- はじめ ---- */
 function load(){
